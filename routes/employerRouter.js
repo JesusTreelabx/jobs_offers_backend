@@ -3,6 +3,7 @@ import { Router } from 'express';
 import { publishVacancy, deleteVacancyController } from '../controllers/vacancyPublishController.js';
 import { validateVacancy, vacancyValidationRules } from '../validators/vacancyValidation.js';
 import { listTemplatesController, createTemplateController, deleteTemplateController } from '../controllers/vacancyTemplateController.js';
+import { getVacancyApplicationsController, updateApplicationStatusServiceController } from '../controllers/vacancyApplicationsController.js';
 
 const employerRouter = Router();
 
@@ -51,6 +52,19 @@ employerRouter.post('/vacancy/templates',
 employerRouter.delete('/vacancy/templates/:id',
     authMiddleware,
     deleteTemplateController,
+);
+
+
+
+// Routes for vacancy/applications
+employerRouter.get('/vacancy/applications/:vacancyId',
+    authMiddleware,
+    getVacancyApplicationsController,
+);
+
+employerRouter.put('/vacancy/applications/:applicationId',
+    authMiddleware,
+    updateApplicationStatusServiceController,
 );
 
 export default employerRouter;
