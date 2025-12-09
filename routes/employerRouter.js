@@ -4,6 +4,7 @@ import { publishVacancy, deleteVacancyController } from '../controllers/vacancyP
 import { validateVacancy, vacancyValidationRules } from '../validators/vacancyValidation.js';
 import { listTemplatesController, createTemplateController, deleteTemplateController } from '../controllers/vacancyTemplateController.js';
 import { getVacancyApplicationsController, updateApplicationStatusServiceController } from '../controllers/vacancyApplicationsController.js';
+import { shareVacancyController } from '../controllers/vacancyShareController.js'; 
 
 const employerRouter = Router();
 
@@ -65,6 +66,14 @@ employerRouter.get('/vacancy/applications/:vacancyId',
 employerRouter.put('/vacancy/applications/:applicationId',
     authMiddleware,
     updateApplicationStatusServiceController,
+);
+
+
+
+// Routes for vacancy/share
+employerRouter.post('/vacancy/share',
+    authMiddleware,
+    shareVacancyController,
 );
 
 export default employerRouter;
